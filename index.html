@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fce4ec" />
+  <title>Birthday Momo & Ice Cream Quest 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <div class="score-label">SCORE: <span id="scoreDisplay">0</span></div>
+        <div class="hearts" id="heartsDisplay" aria-label="Lives">❤️❤️❤️</div>
+      </div>
+      <div class="hud-right">
+        <div class="level-label" id="levelLabel">LEVEL 1: BIRTHDAY QUEST!</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+          <span class="progress-gift">🎁</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Canvas -->
+    <main class="stage-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay active" id="startScreen">
+        <div class="card">
+          <div class="badge">✨ SPECIAL EDITION ✨</div>
+          <img src="assets/character.png" alt="Birthday Hero" class="hero-preview" />
+          <h1 id="gameTitle">Happy Birthday Quest!</h1>
+          <p class="subtitle" id="startSubtitle">
+            Catch steamed momos, ice cream cones, and floating hearts to unlock your birthday surprise!
+          </p>
+          <button class="btn-primary" id="startBtn">Start Adventure 💖</button>
+          <p class="hint">Drag anywhere on screen or use the buttons below</p>
+        </div>
+      </div>
+
+      <!-- Milestone Popup -->
+      <div class="overlay" id="milestoneModal">
+        <div class="card popup-card">
+          <div class="popup-emoji" id="milestoneEmoji">🥟🍦</div>
+          <h2 id="milestoneTitle">Sweet Milestone!</h2>
+          <p id="milestoneText">You unlocked a special note!</p>
+          <button class="btn-primary" id="continueBtn">Keep Playing ✨</button>
+        </div>
+      </div>
+
+      <!-- Victory / Birthday Finale -->
+      <div class="overlay" id="winScreen">
+        <div class="card finale-card">
+          <div class="confetti-banner">🎉🎂🥳🎈</div>
+          <img src="assets/character.png" alt="Birthday Queen" class="hero-preview small" />
+          <h1 id="winTitle">Happy Birthday, My Favorite Person!</h1>
+          <div class="love-letter" id="loveLetter">
+            You caught all the momos and ice cream! Wishing you the sweetest year ahead filled with endless laughter, late-night momo dates, and all the happiness in the world. ❤️
+          </div>
+          <p class="signature" id="signatureText">— Forever Yours 💕</p>
+          <button class="btn-primary" id="replayBtn">Play Again 🔄</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay" id="gameOverScreen">
+        <div class="card">
+          <div class="popup-emoji">🥺🍦</div>
+          <h2>Oops! Dropped Too Many Treats!</h2>
+          <p class="subtitle">Don't worry, unlimited momos and retries are always included for you!</p>
+          <button class="btn-primary" id="retryBtn">Try Again 💖</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Smartphone Touch Controls -->
+    <footer class="controls">
+      <button class="ctrl-btn" id="leftBtn" aria-label="Move Left">⬅️</button>
+      <button class="ctrl-btn" id="rightBtn" aria-label="Move Right">➡️</button>
+      <button class="ctrl-btn jump-btn" id="jumpBtn" aria-label="Jump">JUMP! ✨</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
